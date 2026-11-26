@@ -1,0 +1,23 @@
+# Store edition: one service, no extra privileges, no access to other apps' data.
+# Data lives in /lzcapp/var (persistent); /work is scratch space.
+application:
+  subdomain: inbox
+  public_path:
+    - /api/
+    - /healthz
+  routes:
+    - /=http://worker:3000/
+usage: |
+  首次使用：打开应用后按「开始使用」的提示操作。
+  1. 登录 Telegram 账号（完整功能）：在 my.telegram.org 申请 api_id 和 api_hash，填入「设置 → Telegram 账号 → 连接设置」，然后用手机 Telegram 扫码登录。
+  2. 只用 Bot（只和 agent 对话）：在 @BotFather 新建一个 bot，把 token 填入「设置 → 和 agent 对话」，再按页面上的三步把 bot 绑定到你的话题群。
+  3. 在「API key」页为每个 agent 新建一个 key，复制页面给出的说明交给 agent。
+  agent 发给别人的消息只会进入草稿箱，需要你在网页上确认后才会发出。盒子无法直接连接 Telegram 时，可在连接设置里填写代理地址。
+services:
+  worker:
+    image: registry.lazycat.cloud/lzc/lzcapp:3.20.3-2
+    command: /bin/sh /lzcapp/pkg/content/start.sh
+    environment:
+      - TZ=Asia/Shanghai
+    tmpfs:
+      - /work

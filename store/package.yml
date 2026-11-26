@@ -1,0 +1,30 @@
+package: bh3gei.lzcapp.inbox
+version: 1.0.0
+name: 消息收件箱
+description: >-
+  个人消息收件箱 + AI 简报：把 Telegram 会话和 agent 对话收在一处，手机网页上翻看、搜索；给 agent 提供只读 JSON 接口和草稿箱，发给别人的消息须经你确认才会发出。
+author: BH3GEI
+homepage: https://github.com/BH3GEI/agent-inbox
+license: MIT
+permissions:
+  required:
+    - net.internet
+locales:
+  zh:
+    name: 消息收件箱
+    description: 个人消息收件箱 + AI 简报：把 Telegram 会话和 agent 对话收在一处，手机网页上翻看、搜索；给 agent 提供只读 JSON 接口和草稿箱，发给别人的消息须经你确认才会发出。
+    usage: |
+      首次使用：打开应用后按「开始使用」的提示操作。
+      1. 登录 Telegram 账号（完整功能）：在 my.telegram.org 申请 api_id 和 api_hash，填入「设置 → Telegram 账号 → 连接设置」，然后用手机 Telegram 扫码登录。
+      2. 只用 Bot（只和 agent 对话）：在 @BotFather 新建一个 bot，把 token 填入「设置 → 和 agent 对话」，再按页面上的三步把 bot 绑定到你的话题群。
+      3. 在「API key」页为每个 agent 新建一个 key，复制页面给出的说明交给 agent。
+      agent 发给别人的消息只会进入草稿箱，需要你在网页上确认后才会发出。盒子无法直接连接 Telegram 时，可在连接设置里填写代理地址。
+  en:
+    name: Agent Inbox
+    description: "A personal message inbox for AI briefings: your Telegram chats and agent conversations in one place, readable and searchable on your phone. Agents get a read-only JSON API and a draft box; nothing they write to other people is sent until you confirm it."
+    usage: |
+      Getting started: open the app and follow "开始使用" (Getting started).
+      1. Telegram account (full features): get an api_id and api_hash at my.telegram.org, enter them under Settings → Telegram account → Connection, then scan the QR code with Telegram on your phone.
+      2. Bot only (chat with agents): create a bot with @BotFather, paste its token under Settings → Chat with agents, then bind it to your topic group in three steps shown on the page.
+      3. Create one API key per agent on the "API key" page and give the agent the instructions shown there.
+      Messages an agent sends to other people only become drafts; nothing goes out until you confirm it on the page. If the box cannot reach Telegram directly, enter a proxy address in the connection settings.
